@@ -402,6 +402,51 @@ def get_monthly_trends(
     result.sort(key=lambda x: x['month'])
     return result
 
+# Tasks (in-memory store)
+class TaskCreate(BaseModel):
+    title: str = Field(min_length=1)
+    priority: str = "medium"
+    dueDate: str
+
+class Task(TaskCreate):
+    id: str
+    status: str = "pending"
+
+tasks: List[dict] = []
+_task_counter = 0
+
+@app.get("/api/tasks", response_model=List[Task])
+def get_tasks():
+    """Get all tasks, newest first"""
+    return tasks
+
+@app.post("/api/tasks", response_model=Task, status_code=201)
+def create_task(task: TaskCreate):
+    """Create a new pending task"""
+    global _task_counter
+    _task_counter += 1
+    new_task = {"id": f"task-{_task_counter}", "status": "pending", **task.model_dump()}
+    tasks.insert(0, new_task)
+    return new_task
+
+@app.delete("/api/tasks/{task_id}")
+def delete_task(task_id: str):
+    """Delete a task by id"""
+    for i, t in enumerate(tasks):
+        if t["id"] == task_id:
+            tasks.pop(i)
+            return {"message": "Task deleted"}
+    raise HTTPException(status_code=404, detail="Task not found")
+
+@app.patch("/api/tasks/{task_id}", response_model=Task)
+def toggle_task(task_id: str):
+    """Toggle task status between pending and completed"""
+    for t in tasks:
+        if t["id"] == task_id:
+            t["status"] = "completed" if t["status"] == "pending" else "pending"
+            return t
+    raise HTTPException(status_code=404, detail="Task not found")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)

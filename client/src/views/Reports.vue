@@ -54,7 +54,7 @@
                 <div
                   class="bar"
                   :style="{ height: row.barHeight + 'px' }"
-                  :title="row.revenue"
+                  :title="row.revenueLabel"
                 ></div>
               </div>
               <div class="bar-label">{{ row.label }}</div>

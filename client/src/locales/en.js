@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -106,6 +107,19 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders submitted yet.',
+      orderNumber: 'Order #',
+      submitted: 'Submitted',
+      items: 'Items',
+      totalCost: 'Total Cost',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      statusSubmitted: 'Submitted',
+      days: '{count} days'
+    },
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
@@ -210,6 +224,35 @@ export default {
   },
 
   // Trends
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan restocking orders within a budget using demand forecasts',
+    budget: 'Budget',
+    recommendedTotal: 'Recommended Total',
+    remaining: 'Remaining Budget',
+    itemsToRestock: 'Items to Restock',
+    recommendations: 'Recommended Restock',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {number} submitted. Expected delivery {date} ({days} days lead time).',
+    viewOrders: 'View in Orders',
+    noRecommendations: 'Budget too low to restock any forecasted item. Increase the budget.',
+    loadError: 'Failed to load demand forecasts',
+    submitError: 'Failed to place order',
+    days: '{count} days',
+    table: {
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      current: 'Current Demand',
+      forecast: 'Forecast',
+      quantity: 'Order Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    }
+  },
+
   trends: {
     increasing: 'increasing',
     stable: 'stable',
